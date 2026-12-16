@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+import plotly.express as px
 
 # 1. 페이지 기본 설정 (가장 먼저 호출되어야 함)
 st.set_page_config(
@@ -160,8 +161,8 @@ col4.metric("불량률", f"{defect_rate:.1f} %")
 
 st.divider()
 
-# --- 중단: 그래프 영역 ---
-chart_col1, chart_col2 = st.columns(2)
+# --- 중단: 그래프 영역 (3열 구성: 선그래프 + 파이차트 + 막대그래프) ---
+chart_col1, chart_col2, chart_col3 = st.columns([1.2, 1, 1])
 
 with chart_col1:
     st.subheader("📈 날짜별 검사 및 불량 추이")
@@ -170,7 +171,6 @@ with chart_col1:
         .size()
         .unstack(fill_value=0)
     )
-    # OK, NG 컬럼이 항상 존재하도록 보장
     for status in ["OK", "NG"]:
         if status not in daily_summary.columns:
             daily_summary[status] = 0
@@ -178,6 +178,30 @@ with chart_col1:
     st.line_chart(daily_summary, color=["#2E86C1", "#E74C3C"])
 
 with chart_col2:
+    st.subheader("🥧 정상 / 불량 비율 (Pie)")
+    result_counts = (
+        df_filtered["result"]
+        .value_counts()
+        .rename_axis("판정")
+        .reset_index(name="건수")
+    )
+    fig_pie = px.pie(
+        result_counts,
+        names="판정",
+        values="건수",
+        color="판정",
+        color_discrete_map={"OK": "#2E86C1", "NG": "#E74C3C"},
+        hole=0.35,  # 도넛 형태 파이 차트
+    )
+    fig_pie.update_traces(textposition="inside", textinfo="percent+label")
+    fig_pie.update_layout(
+        margin=dict(t=10, b=10, l=10, r=10),
+        height=320,
+        showlegend=True,
+    )
+    st.plotly_chart(fig_pie, use_container_width=True)
+
+with chart_col3:
     st.subheader("📊 불량 유형별 발생 건수")
     ng_only = df_filtered[df_filtered["result"] == "NG"]
     if ng_only.empty:
