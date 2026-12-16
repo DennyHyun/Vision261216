@@ -14,7 +14,7 @@ st.set_page_config(
 @st.cache_data
 def generate_sample_data() -> pd.DataFrame:
     np.random.seed(42)
-    dates = pd.date_range(start="2026-10-01", end="2026-10-10", freq="D")
+    dates = pd.date_range(start="2026-10-01", end="2026-10-10", freq="D").strftime("%Y-%m-%d").tolist()
     products = ["P001", "P002", "P003", "P004"]
     defects = ["Scratch", "Crack", "Dent", "Contamination"]
 
@@ -29,11 +29,11 @@ def generate_sample_data() -> pd.DataFrame:
 
     # 추가 테스트 데이터 46건 생성 (총 50건)
     for _ in range(46):
-        date_str = np.random.choice(dates).strftime("%Y-%m-%d")
-        prod = np.random.choice(products)
-        res = np.random.choice(["OK", "NG"], p=[0.8, 0.2])
-        defect = "None" if res == "OK" else np.random.choice(defects)
-        conf = round(np.random.uniform(0.85, 0.99), 2)
+        date_str = str(np.random.choice(dates))
+        prod = str(np.random.choice(products))
+        res = str(np.random.choice(["OK", "NG"], p=[0.8, 0.2]))
+        defect = "None" if res == "OK" else str(np.random.choice(defects))
+        conf = round(float(np.random.uniform(0.85, 0.99)), 2)
         rows.append({
             "inspection_date": date_str,
             "product_id": prod,
