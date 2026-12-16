@@ -1,0 +1,11 @@
+inspection_date,product_id,result,defect_type,confidence
+2026-10-01,P001,OK,None,0.98
+2026-10-01,P002,NG,Scratch,0.91
+2026-10-02,P003,OK,None,0.96
+2026-10-02,P004,NG,Crack,0.88
+2026-10-03,P001,OK,None,0.95
+2026-10-03,P002,NG,Dent,0.89
+2026-10-04,P003,OK,None,0.97
+2026-10-04,P004,OK,None,0.94
+2026-10-05,P001,NG,Contamination,0.92
+2026-10-05,P002,OK,None,0.99
